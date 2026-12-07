@@ -1,6 +1,12 @@
 # AidMesh — Open Agentic Web for Crisis & Mutual-Aid Coordination
 
+> **Live Demo:** https://ncthanhcs.github.io/aidmesh-open-agentic-web/  
+> **Manifest:** https://ncthanhcs.github.io/aidmesh-open-agentic-web/agent-manifest.json  
+> **A2A Agent Card:** https://ncthanhcs.github.io/aidmesh-open-agentic-web/.well-known/agent-card.json
+
 > **100% browser-native, zero-backend Open Agentic Website** enabling local communities, mobile clinics, shelters, and volunteer fleets to coordinate disaster relief through declarative JSON agent networks, fail-closed cross-network peer linking, WebMCP browser tools, and BYO-LLM user sovereignty.
+
+![AidMesh Live Multi-Agent Topology and Execution Trace](./screenshots/01-aidmesh-live-topology.png)
 
 [![Spec Compliance](https://img.shields.io/badge/Open_Agentic_Web_MVP-12%2F12_Passing-10b981)](#open-agentic-web-mvp-compliance)
 [![Runtime](https://img.shields.io/badge/Runtime-100%25_Browser_ESM-06b6d4)](#architecture)

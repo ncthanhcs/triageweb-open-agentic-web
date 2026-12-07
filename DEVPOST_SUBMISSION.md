@@ -4,44 +4,30 @@ Tài liệu này chứa **toàn bộ hướng dẫn 15 phút để bạn tự de
 
 ---
 
-## PHẦN 1: Checklist 4 bước để bạn tự nộp bài (khoảng 15–20 phút)
+## PHẦN 1: Trạng thái các bước & 2 thao tác cuối bạn cần tự làm (~10 phút)
 
-### Bước 1: Tạo repo GitHub công khai & đẩy code lên (3 phút)
-1. Đăng nhập GitHub của bạn → bấm **New Repository** → đặt tên `aidmesh-open-agentic-web` → chọn **Public** → bấm **Create repository**.
-2. Mở Terminal trên máy Mac của bạn và chạy 3 lệnh sau:
-   ```bash
-   cd /Users/nguyenchithanh/.gemini/antigravity/scratch/aidmesh-open-agentic-web
-   git remote add origin https://github.com/<TEN_GITHUB_CUA_BAN>/aidmesh-open-agentic-web.git
-   git branch -M main
-   git push -u origin main
-   ```
+### ✅ Bước 1 & Bước 2: ĐÃ HOÀN TẤT 100% TỰ ĐỘNG!
+* **GitHub Public Repo:** https://github.com/ncthanhcs/aidmesh-open-agentic-web
+* **Live Open Agentic Website (GitHub Pages HTTPS):** https://ncthanhcs.github.io/aidmesh-open-agentic-web/
+* **Public Manifest JSON (HTTP 200):** https://ncthanhcs.github.io/aidmesh-open-agentic-web/agent-manifest.json
+* **A2A Agent Card (HTTP 200):** https://ncthanhcs.github.io/aidmesh-open-agentic-web/.well-known/agent-card.json
+* **Ảnh màn hình chuẩn 1440×900 đã lưu sẵn:** `screenshots/01-aidmesh-live-topology.png`
 
-### Bước 2: Deploy trang web chạy công khai MIỄN PHÍ (2 phút)
-Chọn **1 trong 2** cách (đều miễn phí 100%, không cần thẻ tín dụng):
-* **Cách A — GitHub Pages (nhanh nhất):**
-  1. Vào repo vừa tạo trên GitHub → chọn tab **Settings** → mục **Pages** (cột trái).
-  2. Ở mục *Build and deployment* → chọn **Deploy from a branch** → Branch: `main`, Folder: `/ (root)` → bấm **Save**.
-  3. Đợi ~1 phút, bạn sẽ có URL công khai: `https://<TEN_GITHUB_CUA_BAN>.github.io/aidmesh-open-agentic-web/`.
-  4. Mở thử URL đó + thử mở `.../agent-manifest.json` xem trả JSON sạch là OK!
-* **Cách B — Vercel (khuyến nghị nếu muốn có CORS header tối ưu cho peer ngoài):**
-  1. Đăng nhập https://vercel.com bằng GitHub → **Add New Project** → chọn `aidmesh-open-agentic-web` → bấm **Deploy** (không cần chỉnh gì vì đã có sẵn `vercel.json`).
+### ⏳ Bước 3: Quay video demo dưới 2 phút bằng giọng thật & đăng YouTube (~5 phút)
+> **LƯU Ý BẮT BUỘC CỦA BAN TỔ CHỨC:**
+> - Video **BẮT BUỘC dưới 2 phút** (nên quay **1 phút 40 – 1 phút 50**).
+> - **BẮT BUỘC có giọng người thật của bạn** giải thích (thể lệ cấm giọng đọc AI hoặc video câm để tránh bị loại ở Vòng 1).
+> - Trên Mac: mở https://ncthanhcs.github.io/aidmesh-open-agentic-web/ → nhấn `Cmd + Shift + 5` → bật Microphone trong Options → quay theo kịch bản ở **Phần 3** bên dưới → đăng lên YouTube (Public).
 
-### Bước 3: Quay video demo dưới 2 phút & đăng YouTube (7 phút)
-> **LƯU Ý CỰC QUAN TRỌNG CỦA BAN TỔ CHỨC:**
-> - Video **BẮT BUỘC dưới 2 phút** (nên quay khoảng **1 phút 40 – 1 phút 50**).
-> - **BẮT BUỘC có giọng người thật của bạn** nói giải thích (thể lệ cấm dùng giọng đọc AI hoặc video câm!). Bạn chỉ cần đọc chậm, rõ theo kịch bản ở **Phần 3** bên dưới.
-> - Trên Mac: nhấn `Cmd + Shift + 5` → chọn quay màn hình cửa sổ trình duyệt đang mở trang AidMesh (bật Microphone trong mục Options).
-> - Đăng lên YouTube ở chế độ **Public** (hoặc **Unlisted** nếu muốn, nhưng thể lệ khuyên để **Public**).
-> - Chụp thêm 3 ảnh màn hình đẹp để đính kèm Devpost:
->   1. Màn hình chính **Topology & Live Trace** sau khi chạy Kịch bản 1.
->   2. Hộp thoại **Fail-Closed Peer Consent** hoặc **Irreversible Action Human Gate**.
->   3. Tab **Spec Auditor & Peer Linker** hiện `12 / 12 PASS`.
-
-### Bước 4: Nộp bài trên Devpost (5 phút)
-1. Truy cập trang cuộc thi **Open Agentic Web Challenge** trên https://devpost.com → bấm **Join Hackathon** → bấm **Start project**.
-2. Điền các mục bằng nội dung chuẩn tiếng Anh ở **Phần 2** bên dưới.
-3. Dán link Live Demo (GitHub Pages / Vercel), link GitHub Repo, link YouTube video và 3 ảnh chụp màn hình.
-4. Kiểm tra lại hạn chót (**11/01/2027 lúc 16:00 UTC**) và bấm **Submit Project**!
+### ⏳ Bước 4: Nộp bài trên Devpost (~5 phút)
+1. Vào https://devpost.com/hackathons → tìm **"Open Agentic Web Challenge"** → đăng nhập tài khoản Devpost của bạn → bấm **Join Hackathon** → **Start project**.
+2. Dán toàn bộ nội dung chuẩn tiếng Anh ở **Phần 2** bên dưới.
+3. Dán 3 đường link:
+   * **Try it out / Live Demo URL:** `https://ncthanhcs.github.io/aidmesh-open-agentic-web/`
+   * **GitHub Repository:** `https://github.com/ncthanhcs/aidmesh-open-agentic-web`
+   * **Video Demo Link:** link YouTube bạn vừa tải lên ở Bước 3.
+4. Tải lên ảnh `screenshots/01-aidmesh-live-topology.png` (và chụp thêm 1–2 ảnh tab *Spec Auditor* / *Human Gate* nếu muốn).
+5. Kiểm tra hạn chót (**11/01/2027 lúc 16:00 UTC**) và bấm **Submit Project**!
 
 ---
 
