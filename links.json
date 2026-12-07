@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "policy": "fail-closed",
+  "description": "Symbolic peer-network link map for cross-network agent discovery without any centralized registry.",
+  "networks": {
+    "clinic-peer": {
+      "url": "./networks/clinic-peer.network.json",
+      "origin_label": "st-jude-mobile-clinic.aidmesh.peer",
+      "trust_level": "verified-community-peer",
+      "requires_user_consent": true,
+      "description": "Community Mobile Medical Clinic exposing insulin, trauma kits, oxygen supply queries and dispatch reservations."
+    },
+    "logistics-peer": {
+      "url": "./networks/logistics-peer.network.json",
+      "origin_label": "harbor-volunteer-fleet.aidmesh.peer",
+      "trust_level": "verified-community-peer",
+      "requires_user_consent": true,
+      "description": "Volunteer Rescue & Supply Fleet exposing vehicle availability, flood-safe routing, and irreversible convoy dispatch."
+    }
+  }
+}

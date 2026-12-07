@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "network_id": "clinic-peer",
+  "name": "St. Jude Mobile Clinic Peer Network",
+  "description": "Independent peer agent network representing a community mobile medical clinic. Exposes cold-chain insulin, trauma kits, and oxygen reserves via read/write WebMCP tools.",
+  "front_man": "clinic_steward",
+  "data_only_profile": true,
+  "agents": [
+    {
+      "name": "clinic_steward",
+      "role": "Peer Medical Supply Steward",
+      "description": "Checks live clinic medical stock (insulin cold packs, trauma kits, oxygen cylinders) and places temporary medical batch holds for authorized coordinators.",
+      "instructions": "Check live clinic stock via query_clinic_medical_stock. Only place a hold via reserve_supply_batch if sufficient stock remains for walk-in patients.",
+      "input_schema": {
+        "type": "object",
+        "required": ["item"],
+        "properties": {
+          "item": { "type": "string", "description": "Medical item name (e.g., insulin_cold_packs, trauma_kits, oxygen_cylinders)" },
+          "quantity": { "type": "integer", "minimum": 1 },
+          "destination": { "type": "string" }
+        }
+      },
+      "tools": [
+        { "type": "webmcp", "name": "query_clinic_medical_stock", "side_effect": "read" },
+        { "type": "webmcp", "name": "reserve_supply_batch", "side_effect": "write" }
+      ]
+    }
+  ]
+}

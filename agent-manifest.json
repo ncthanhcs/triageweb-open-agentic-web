@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "spec_profile": "open-agentic-web-mvp-v1",
+  "site_name": "AidMesh — Open Agentic Crisis & Mutual-Aid Web",
+  "description": "Decentralized, browser-native multi-agent website for community disaster relief, medical supply matching, and volunteer logistics coordination.",
+  "front_man": "aid-coordinator",
+  "peer_policy": "allowlist_with_consent",
+  "allowed_peers": [
+    "self",
+    "clinic-peer",
+    "logistics-peer",
+    "https://*.github.io",
+    "https://*.vercel.app",
+    "https://*.netlify.app"
+  ],
+  "links": "./links.json",
+  "agent_card": "./.well-known/agent-card.json",
+  "networks": {
+    "aid-coordinator": {
+      "url": "./networks/aid-coordinator.network.json",
+      "front_man": "triage_frontman",
+      "role": "Primary citizen & NGO triage orchestrator",
+      "visibility": "public"
+    },
+    "clinic-peer": {
+      "url": "./networks/clinic-peer.network.json",
+      "front_man": "clinic_steward",
+      "role": "Peer mobile medical clinic network for inventory & medical kit dispatch",
+      "visibility": "public"
+    },
+    "logistics-peer": {
+      "url": "./networks/logistics-peer.network.json",
+      "front_man": "fleet_dispatcher",
+      "role": "Peer volunteer logistics fleet network for routing & convoy commitment",
+      "visibility": "public"
+    }
+  },
+  "webmcp": {
+    "protocol_version": "2026-01",
+    "runtime": "browser-native",
+    "consent_model": "fail-closed",
+    "action_classifications": ["read", "write", "irreversible"]
+  },
+  "byo_llm": {
+    "supported_providers": [
+      "simulator",
+      "openai",
+      "openai-compatible",
+      "gemini",
+      "anthropic",
+      "ollama"
+    ],
+    "key_storage": "browser-session-only"
+  }
+}

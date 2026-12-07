@@ -1,0 +1,15 @@
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+
+/links.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+
+/.well-known/agent-card.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+
+/networks/*
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8

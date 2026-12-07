@@ -1,0 +1,95 @@
+{
+  "version": "1.0.0",
+  "network_id": "aid-coordinator",
+  "name": "AidMesh Crisis Coordinator Network",
+  "description": "Primary front-man multi-agent network for decentralized disaster relief and mutual-aid coordination. Runs strictly in the browser under visitor sovereignty.",
+  "front_man": "triage_frontman",
+  "data_only_profile": true,
+  "agents": [
+    {
+      "name": "triage_frontman",
+      "role": "Front-Man Crisis Orchestrator",
+      "description": "Entry-point agent that triages citizen and NGO emergency requests, decomposes needs into supply, medical, and routing subtasks, delegates to specialist peers, and synthesizes actionable plans.",
+      "instructions": "You are the AidMesh Triage Front-Man. Analyze urgent community needs calmly and concisely. Delegate inventory lookups to resource_matcher, road/corridor checks to route_planner, medical supply requests to the remote peer clinic-peer, and convoy logistics to logistics-peer. Always route any commitment or broadcast action through safety_auditor before execution.",
+      "input_schema": {
+        "type": "object",
+        "required": ["request"],
+        "properties": {
+          "request": { "type": "string", "description": "Natural-language emergency or mutual-aid request" },
+          "district": { "type": "string", "description": "Affected neighborhood or district" },
+          "urgency": { "type": "string", "enum": ["low", "medium", "high", "critical"] }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["summary", "recommended_actions"],
+        "properties": {
+          "summary": { "type": "string" },
+          "recommended_actions": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "tools": [
+        { "type": "local_agent", "target": "resource_matcher" },
+        { "type": "local_agent", "target": "route_planner" },
+        { "type": "local_agent", "target": "safety_auditor" },
+        { "type": "peer_network", "target": "clinic-peer", "agent": "clinic_steward" },
+        { "type": "peer_network", "target": "logistics-peer", "agent": "fleet_dispatcher" }
+      ]
+    },
+    {
+      "name": "resource_matcher",
+      "role": "Shelter & Supply Inventory Specialist",
+      "description": "Inspects local community shelter capacity, clean water reserves, power generators, and allocates non-medical supply holds via WebMCP.",
+      "instructions": "Query shelter inventory via WebMCP query_shelter_inventory before recommending destinations. Never invent bed counts or water liters; report exact live metrics.",
+      "input_schema": {
+        "type": "object",
+        "required": ["need_type"],
+        "properties": {
+          "need_type": { "type": "string", "enum": ["shelter", "water", "power", "all"] },
+          "district": { "type": "string" },
+          "people_count": { "type": "integer", "minimum": 1 }
+        }
+      },
+      "tools": [
+        { "type": "webmcp", "name": "query_shelter_inventory", "side_effect": "read" },
+        { "type": "webmcp", "name": "reserve_supply_batch", "side_effect": "write" }
+      ]
+    },
+    {
+      "name": "route_planner",
+      "role": "Flood-Safe Corridor & Access Analyst",
+      "description": "Evaluates real-time road closures, floodwater depths, bridge integrity, and computes safe access corridors for civilians and aid vehicles.",
+      "instructions": "Use WebMCP check_road_status to verify whether bridges and corridors are passable. Prioritize high-clearance or dry routes and highlight hazards explicitly.",
+      "input_schema": {
+        "type": "object",
+        "required": ["destination_zone"],
+        "properties": {
+          "origin_zone": { "type": "string" },
+          "destination_zone": { "type": "string" },
+          "vehicle_type": { "type": "string", "enum": ["sedan", "high_clearance_4x4", "rescue_boat"] }
+        }
+      },
+      "tools": [
+        { "type": "webmcp", "name": "check_road_status", "side_effect": "read" }
+      ]
+    },
+    {
+      "name": "safety_auditor",
+      "role": "Human-Sovereignty & Irreversible Action Gatekeeper",
+      "description": "Validates safety constraints, prevents duplicate or unsafe allocations, and prepares explicit human-confirmation payloads for irreversible actions such as dispatches and public mesh alerts.",
+      "instructions": "Verify that inventory and safe routes have been checked before invoking irreversible WebMCP tools (commit_emergency_dispatch or publish_mesh_alert). Always present a clear impact summary for human approval.",
+      "input_schema": {
+        "type": "object",
+        "required": ["action_type", "payload"],
+        "properties": {
+          "action_type": { "type": "string", "enum": ["dispatch", "alert"] },
+          "payload": { "type": "object" }
+        }
+      },
+      "tools": [
+        { "type": "webmcp", "name": "commit_emergency_dispatch", "side_effect": "irreversible" },
+        { "type": "webmcp", "name": "publish_mesh_alert", "side_effect": "irreversible" }
+      ]
+    }
+  ]
+}

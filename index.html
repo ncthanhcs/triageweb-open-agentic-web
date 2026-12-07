@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AidMesh — Open Agentic Web for Crisis &amp; Mutual-Aid Coordination</title>
+  <meta name="description" content="Browser-native Open Agentic Website implementing declarative JSON agent networks, fail-closed cross-network peer consent, WebMCP tools, and BYO-LLM user sovereignty." />
+  <link rel="manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="5" r="3" stroke="currentColor" stroke-width="2" />
+            <circle cx="5" cy="18" r="3" stroke="currentColor" stroke-width="2" />
+            <circle cx="19" cy="18" r="3" stroke="currentColor" stroke-width="2" />
+            <path d="M10.5 7.5L6.5 15.2M13.5 7.5L17.5 15.2M8 18H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>AidMesh</h1>
+            <span class="badge badge-cyan">Open Agentic Web MVP v1.0</span>
+            <span class="badge badge-emerald" id="webmcp-status-badge">WebMCP Ready</span>
+          </div>
+          <p class="brand-subtitle">Browser-Native Decentralized Crisis &amp; Mutual-Aid Agent Network • Zero Backend • User Sovereign</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="compliance-pill" class="pill-btn pill-success" title="View 12-point Open Agentic Web MVP Compliance Audit">
+          <span class="dot"></span>
+          <span id="compliance-pill-text">Checking Spec…</span>
+        </button>
+        <button id="btn-open-llm" class="btn btn-secondary">
+          <span>BYO-LLM:</span>
+          <strong id="active-llm-label">Zero-Key Simulator</strong>
+        </button>
+        <button id="btn-reset-all" class="btn btn-ghost" title="Reset live inventory, dispatches, alerts, and session consents">
+          Reset Demo
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Community Alert Banner (populated when publish_mesh_alert executes) -->
+    <div id="live-alert-banner" class="alert-banner hidden" role="alert"></div>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace">
+      <!-- Left Column: Mission Console (Visitor Chat & Preset Scenarios) -->
+      <section class="panel mission-panel" aria-label="Mission Triage Console">
+        <div class="panel-header">
+          <div>
+            <h2>Mission Triage Console</h2>
+            <p class="panel-caption">Talk to <code>triage_frontman</code> — runs strictly inside your browser tab</p>
+          </div>
+          <span class="badge badge-muted">Tab-Scoped</span>
+        </div>
+
+        <!-- 1-Click Judge Scenarios -->
+        <div class="scenario-bar">
+          <span class="scenario-label">1-Click Judge Scenarios:</span>
+          <div class="scenario-buttons">
+            <button class="chip-btn" data-prompt="Emergency in East River flood zone: we urgently need 6 packs of insulin cold-chain supplies dispatched to Riverside Shelter via a safe route.">
+              1. Cross-Network Medical Dispatch (Full Spec Flow)
+            </button>
+            <button class="chip-btn" data-prompt="Check flood road closures in East River and report open shelter beds and water reserves.">
+              2. Flood Corridor &amp; Shelter Triage (Read-Only)
+            </button>
+            <button class="chip-btn" data-prompt="Broadcast a critical community mesh alert warning East River residents that Oak Street Bridge is flooded and to reroute to Hillcrest Shelter.">
+              3. Broadcast Public Mesh Alert (Irreversible Gate)
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Transcript -->
+        <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+
+        <!-- Input Composer -->
+        <form id="chat-form" class="chat-composer">
+          <textarea
+            id="chat-input"
+            rows="2"
+            placeholder="Ask AidMesh to coordinate shelter beds, check flood routes, source peer clinic trauma kits, or dispatch aid..."
+          ></textarea>
+          <div class="composer-footer">
+            <span class="composer-hint">All cross-network peer calls require fail-closed consent. Irreversible actions require human confirmation.</span>
+            <button type="submit" id="btn-send" class="btn btn-primary">Run Agent Network</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Visual Deck with 4 Tabs -->
+      <section class="panel deck-panel" aria-label="Agentic Web Inspector and Operations Deck">
+        <nav class="tab-bar" role="tablist">
+          <button class="tab-btn is-active" data-tab="topology" role="tab" aria-selected="true">
+            Topology &amp; Live Trace
+          </button>
+          <button class="tab-btn" data-tab="operations" role="tab" aria-selected="false">
+            Live Operations Board
+            <span class="tab-count" id="ops-badge-count">0</span>
+          </button>
+          <button class="tab-btn" data-tab="spec" role="tab" aria-selected="false">
+            Spec Auditor &amp; Peer Linker
+          </button>
+          <button class="tab-btn" data-tab="webmcp" role="tab" aria-selected="false">
+            WebMCP &amp; Audit Ledger
+          </button>
+        </nav>
+
+        <!-- TAB 1: Topology & Trace -->
+        <div id="tab-topology" class="tab-pane is-active" role="tabpanel">
+          <div class="topo-wrapper">
+            <div id="topology-container" class="topology-container"></div>
+            <div id="node-inspector" class="node-inspector"></div>
+          </div>
+
+          <div class="trace-section">
+            <div class="section-subheader">
+              <h3>Live Multi-Agent Execution Trace</h3>
+              <button id="btn-clear-trace" class="btn-link">Clear Trace</button>
+            </div>
+            <div id="trace-feed" class="trace-feed">
+              <div class="empty-state">Run a scenario on the left to watch real-time agent delegation, cross-network consent, and WebMCP tool calls.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Live Operations Board -->
+        <div id="tab-operations" class="tab-pane" role="tabpanel">
+          <div id="ops-board" class="ops-board"></div>
+        </div>
+
+        <!-- TAB 3: Spec Auditor & External Peer Linker -->
+        <div id="tab-spec" class="tab-pane" role="tabpanel">
+          <div class="spec-grid">
+            <div class="card">
+              <div class="section-subheader">
+                <h3>External Open Agentic Website Inspector &amp; Peer Linker</h3>
+                <span class="badge badge-violet">CORS Interop</span>
+              </div>
+              <p class="muted-text">
+                Paste any Open Agentic Website base URL (hosting <code>agent-manifest.json</code> with CORS) to audit its MVP compliance and dynamically link it into this browser session.
+              </p>
+              <form id="external-peer-form" class="inline-form">
+                <input
+                  type="url"
+                  id="external-peer-url"
+                  placeholder="https://example.github.io/my-agentic-site/"
+                  required
+                />
+                <button type="submit" class="btn btn-primary">Fetch &amp; Audit Peer</button>
+                <button type="button" id="btn-audit-self" class="btn btn-secondary">Re-Audit Self</button>
+              </form>
+              <div id="external-peer-result" class="external-result hidden"></div>
+            </div>
+
+            <div class="card">
+              <div class="section-subheader">
+                <h3>Open Agentic Web MVP Compliance Report</h3>
+                <span id="audit-score-badge" class="badge badge-emerald">12 / 12 PASS</span>
+              </div>
+              <div id="compliance-list" class="compliance-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="section-subheader">
+                <h3>Live Declarative JSON Blueprints</h3>
+                <div class="json-tabs" id="json-viewer-tabs"></div>
+              </div>
+              <pre id="json-viewer-code" class="code-block"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: WebMCP Tools & Security Audit Ledger -->
+        <div id="tab-webmcp" class="tab-pane" role="tabpanel">
+          <div class="webmcp-grid">
+            <div class="card">
+              <div class="section-subheader">
+                <h3>Registered WebMCP Browser Tools (<code>navigator.modelContext</code>)</h3>
+                <span class="badge badge-cyan">7 Structured Tools</span>
+              </div>
+              <p class="muted-text">
+                Every action is explicitly classified as <code>read</code>, <code>write</code>, or <code>irreversible</code> and validated against its JSON Schema. Click <strong>Test Tool</strong> to invoke directly through the WebMCP runtime.
+              </p>
+              <div id="webmcp-tools-list" class="tools-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="section-subheader">
+                <h3>Fail-Closed Security &amp; Human Consent Audit Ledger</h3>
+                <button id="btn-clear-consents" class="btn-link">Revoke Session Peer Consents</button>
+              </div>
+              <div id="audit-ledger-list" class="audit-list">
+                <div class="empty-state">No consent or irreversible action events recorded yet.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: BYO-LLM Sovereignty Settings -->
+  <div id="modal-llm" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-llm-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-llm-title">BYO-LLM User Sovereignty Controls</h3>
+          <p class="muted-text">Keys stay strictly inside <code>sessionStorage</code> in this browser tab. AidMesh has no backend server.</p>
+        </div>
+        <button class="icon-close" data-close-modal="modal-llm" aria-label="Close">&times;</button>
+      </div>
+      <form id="llm-config-form" class="modal-body">
+        <label class="field">
+          <span>LLM Provider</span>
+          <select id="llm-provider-select">
+            <option value="simulator">Zero-Key Judge Simulator (Built-In, Offline)</option>
+            <option value="openai">OpenAI (Direct Browser API)</option>
+            <option value="openai-compatible">Mozilla Otari / OpenAI-Compatible Endpoint</option>
+            <option value="gemini">Google Gemini (REST API)</option>
+            <option value="anthropic">Anthropic Claude (Browser CORS)</option>
+            <option value="ollama">Local Ollama (http://localhost:11434/v1)</option>
+          </select>
+        </label>
+        <p id="llm-provider-note" class="info-callout"></p>
+
+        <label class="field" id="field-llm-baseurl">
+          <span>API Base URL</span>
+          <input type="url" id="llm-baseurl-input" placeholder="https://api.openai.com/v1" />
+        </label>
+
+        <label class="field" id="field-llm-model">
+          <span>Model Name</span>
+          <input type="text" id="llm-model-input" placeholder="gpt-4o-mini" />
+        </label>
+
+        <label class="field" id="field-llm-apikey">
+          <span>Session API Key (never leaves your browser except to the endpoint above)</span>
+          <input type="password" id="llm-apikey-input" placeholder="sk-..." autocomplete="off" />
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-clear-llm" class="btn btn-ghost">Reset to Simulator</button>
+          <button type="submit" class="btn btn-primary">Save for This Tab Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Fail-Closed Cross-Network Peer Consent -->
+  <div id="modal-peer-consent" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-peer-title">
+    <div class="modal-card modal-warning">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-violet">FAIL-CLOSED PEER LINK CONSENT</span>
+          <h3 id="modal-peer-title">Cross-Network Agent Delegation Request</h3>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text">
+          An agent in <code>aid-coordinator</code> wants to transmit structured data to a separate peer agent network. Per the Open Agentic Web MVP profile, cross-network calls execute <strong>fail-closed</strong> until you explicitly approve.
+        </p>
+        <div id="peer-consent-details" class="detail-box"></div>
+        <div class="modal-footer">
+          <button type="button" id="btn-peer-deny" class="btn btn-danger">Deny (Fail-Closed)</button>
+          <button type="button" id="btn-peer-once" class="btn btn-secondary">Approve Once</button>
+          <button type="button" id="btn-peer-session" class="btn btn-primary">Approve for Tab Session</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Irreversible Action Human-in-the-Loop Gate -->
+  <div id="modal-human-gate" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-gate-title">
+    <div class="modal-card modal-danger">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-rose">IRREVERSIBLE ACTION • HUMAN GATE</span>
+          <h3 id="modal-gate-title">Confirm Real-World Commitment</h3>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text">
+          This WebMCP tool is classified as <code>irreversible</code>. Agents cannot execute it autonomously without your explicit approval.
+        </p>
+        <div id="human-gate-details" class="detail-box"></div>
+        <div class="modal-footer">
+          <button type="button" id="btn-gate-cancel" class="btn btn-ghost">Cancel Action</button>
+          <button type="button" id="btn-gate-confirm" class="btn btn-danger-solid">Confirm &amp; Execute Action</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "network_id": "logistics-peer",
+  "name": "Harbor Volunteer Fleet Peer Network",
+  "description": "Independent peer agent network representing community volunteer 4x4 drivers and rescue boat operators.",
+  "front_man": "fleet_dispatcher",
+  "data_only_profile": true,
+  "agents": [
+    {
+      "name": "fleet_dispatcher",
+      "role": "Volunteer Convoy Dispatcher",
+      "description": "Identifies available high-clearance 4x4 vehicles and rescue boats, estimates arrival times, and confirms dispatch readiness.",
+      "instructions": "Query fleet availability via query_volunteer_fleet. Recommend the closest vehicle capable of navigating reported flood conditions.",
+      "input_schema": {
+        "type": "object",
+        "required": ["destination_zone"],
+        "properties": {
+          "destination_zone": { "type": "string" },
+          "cargo": { "type": "string" },
+          "requires_amphibious": { "type": "boolean" }
+        }
+      },
+      "tools": [
+        { "type": "webmcp", "name": "query_volunteer_fleet", "side_effect": "read" },
+        { "type": "webmcp", "name": "commit_emergency_dispatch", "side_effect": "irreversible" }
+      ]
+    }
+  ]
+}

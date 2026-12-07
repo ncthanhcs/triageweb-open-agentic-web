@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "name": "AidMesh Open Agentic Web",
+  "description": "Browser-native Open Agentic Website enabling decentralized multi-agent disaster relief and mutual-aid coordination using declarative JSON networks, fail-closed peer linking, BYO-LLM sovereignty, and WebMCP browser tools.",
+  "url": "./",
+  "manifest_url": "./agent-manifest.json",
+  "links_url": "./links.json",
+  "protocol_bindings": {
+    "open_agentic_web_mvp": "1.0.0",
+    "a2a_agent_card": "1.0",
+    "webmcp": "2026-01"
+  },
+  "capabilities": {
+    "client_side_runtime": true,
+    "byo_llm": true,
+    "cross_network_peer_linking": true,
+    "fail_closed_consent": true,
+    "human_in_the_loop_irreversible_gate": true
+  },
+  "skills": [
+    {
+      "id": "crisis_triage",
+      "name": "Crisis & Mutual-Aid Triage",
+      "description": "Coordinates emergency shelter matching, medical supply sourcing, safe routing, and human-approved emergency dispatch."
+    },
+    {
+      "id": "peer_clinic_query",
+      "name": "Peer Medical Clinic Coordination",
+      "description": "Queries peer clinic medical inventory and places hold reservations with explicit visitor consent."
+    },
+    {
+      "id": "peer_fleet_dispatch",
+      "name": "Volunteer Fleet Convoy Dispatch",
+      "description": "Matches available rescue vehicles to flood-safe corridors and commits dispatches after human confirmation."
+    }
+  ],
+  "license": "MIT"
+}
