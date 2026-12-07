@@ -33,7 +33,7 @@ async function localFetch(url) {
 }
 
 Deno.test("1. Open Agentic Web MVP Spec Compliance (12/12 checks pass)", async () => {
-  const bundle = await loadAgenticSiteBundle("https://aidmesh.example/", localFetch);
+  const bundle = await loadAgenticSiteBundle("https://triageweb.example/", localFetch);
   const report = auditOpenAgenticBundle(bundle);
   assertEquals(report.totalCount, 12);
   assertEquals(report.passedCount, 12, `Failed checks: ${JSON.stringify(report.checks.filter((c) => !c.passed))}`);
@@ -41,7 +41,7 @@ Deno.test("1. Open Agentic Web MVP Spec Compliance (12/12 checks pass)", async (
 });
 
 Deno.test("2. Fail-Closed Peer Policy Enforcement", async () => {
-  const bundle = await loadAgenticSiteBundle("https://aidmesh.example/", localFetch);
+  const bundle = await loadAgenticSiteBundle("https://triageweb.example/", localFetch);
 
   // Case A: Unlisted peer blocked fail-closed
   const policyBlock = new PolicyEngine(bundle.manifest, {
@@ -61,7 +61,7 @@ Deno.test("2. Fail-Closed Peer Policy Enforcement", async () => {
   const noHandlerRes = await policyNoHandler.authorizePeerCall({
     sourceNetwork: "aid-coordinator",
     targetPeerId: "clinic-peer",
-    targetOrigin: "st-jude-mobile-clinic.aidmesh.peer",
+    targetOrigin: "st-jude-clinic.triageweb.peer",
     targetAgent: "clinic_steward",
     payload: {}
   });
@@ -78,14 +78,14 @@ Deno.test("2. Fail-Closed Peer Policy Enforcement", async () => {
   const first = await policySession.authorizePeerCall({
     sourceNetwork: "aid-coordinator",
     targetPeerId: "clinic-peer",
-    targetOrigin: "st-jude-mobile-clinic.aidmesh.peer",
+    targetOrigin: "st-jude-clinic.triageweb.peer",
     targetAgent: "clinic_steward",
     payload: {}
   });
   const second = await policySession.authorizePeerCall({
     sourceNetwork: "aid-coordinator",
     targetPeerId: "clinic-peer",
-    targetOrigin: "st-jude-mobile-clinic.aidmesh.peer",
+    targetOrigin: "st-jude-clinic.triageweb.peer",
     targetAgent: "clinic_steward",
     payload: {}
   });
@@ -95,7 +95,7 @@ Deno.test("2. Fail-Closed Peer Policy Enforcement", async () => {
 });
 
 Deno.test("3. WebMCP Registry: Schema Validation, Write Buffer & Irreversible Gate", async () => {
-  const bundle = await loadAgenticSiteBundle("https://aidmesh.example/", localFetch);
+  const bundle = await loadAgenticSiteBundle("https://triageweb.example/", localFetch);
   const store = new AidStateStore();
 
   let humanDecision = false;
@@ -149,7 +149,7 @@ Deno.test("3. WebMCP Registry: Schema Validation, Write Buffer & Irreversible Ga
 });
 
 Deno.test("4. End-to-End Orchestrator: Full Medical Dispatch & Public Mesh Alert", async () => {
-  const bundle = await loadAgenticSiteBundle("https://aidmesh.example/", localFetch);
+  const bundle = await loadAgenticSiteBundle("https://triageweb.example/", localFetch);
   const store = new AidStateStore();
   const policy = new PolicyEngine(bundle.manifest, {
     onPeerConsentRequest: async () => "approve_once",

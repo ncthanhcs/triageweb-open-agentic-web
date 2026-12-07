@@ -1,5 +1,5 @@
 /**
- * AidMesh Main Browser Controller
+ * TriageWeb Main Browser Controller
  * Boots the Open Agentic Web runtime strictly inside the browser tab:
  * 1. Fetches live agent-manifest.json, links.json, .well-known/agent-card.json & *.network.json
  * 2. Runs automated 12-point MVP Compliance Audit
@@ -72,7 +72,7 @@ function renderSimpleMarkdown(md) {
   return html;
 }
 
-class AidMeshApp {
+class TriageWebApp {
   constructor() {
     this.stateStore = new AidStateStore();
     this.llmConfig = loadLlmConfig();
@@ -313,7 +313,7 @@ class AidMeshApp {
       meta: "Loaded from ./agent-manifest.json",
       markdown: true,
       body: [
-        "### Welcome to AidMesh (Open Agentic Web MVP)",
+        "### Welcome to TriageWeb (Open Agentic Web MVP)",
         "- **100% Browser-Native:** All 3 declarative JSON agent networks (`aid-coordinator`, `clinic-peer`, `logistics-peer`) were fetched live from static files and run inside this tab.",
         "- **Zero-Key Ready + BYO-LLM:** Click any **1-Click Judge Scenario** above to test cross-network peer consent and irreversible WebMCP confirmation immediately, or plug in your own OpenAI / Gemini / Mozilla Otari / Ollama key via **BYO-LLM**."
       ].join("\n")
@@ -821,8 +821,8 @@ class AidMeshApp {
   }
 }
 
-const app = new AidMeshApp();
+const app = new TriageWebApp();
 app.init().catch((err) => {
-  console.error("AidMesh boot failed:", err);
-  document.body.innerHTML = `<div style="padding:32px;color:#fb7185;font-family:monospace;">AidMesh failed to boot: ${err.message}</div>`;
+  console.error("TriageWeb boot failed:", err);
+  document.body.innerHTML = `<div style="padding:32px;color:#fb7185;font-family:monospace;">TriageWeb failed to boot: ${err.message}</div>`;
 });

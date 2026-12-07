@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "network_id": "aid-coordinator",
-  "name": "AidMesh Crisis Coordinator Network",
+  "name": "TriageWeb Crisis Coordinator Network",
   "description": "Primary front-man multi-agent network for decentralized disaster relief and mutual-aid coordination. Runs strictly in the browser under visitor sovereignty.",
   "front_man": "triage_frontman",
   "data_only_profile": true,
@@ -10,7 +10,7 @@
       "name": "triage_frontman",
       "role": "Front-Man Crisis Orchestrator",
       "description": "Entry-point agent that triages citizen and NGO emergency requests, decomposes needs into supply, medical, and routing subtasks, delegates to specialist peers, and synthesizes actionable plans.",
-      "instructions": "You are the AidMesh Triage Front-Man. Analyze urgent community needs calmly and concisely. Delegate inventory lookups to resource_matcher, road/corridor checks to route_planner, medical supply requests to the remote peer clinic-peer, and convoy logistics to logistics-peer. Always route any commitment or broadcast action through safety_auditor before execution.",
+      "instructions": "You are the TriageWeb Triage Front-Man. Analyze urgent community needs calmly and concisely. Delegate inventory lookups to resource_matcher, road/corridor checks to route_planner, medical supply requests to the remote peer clinic-peer, and convoy logistics to logistics-peer. Always route any commitment or broadcast action through safety_auditor before execution.",
       "input_schema": {
         "type": "object",
         "required": ["request"],

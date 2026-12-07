@@ -206,12 +206,12 @@ export class TopologyGraph {
         <!-- Peer Origin Boundary 1 -->
         <rect x="504" y="20" width="264" height="156" rx="16" class="topo-zone topo-zone-peer" />
         <text x="520" y="44" class="topo-zone-label">PEER • clinic-peer.network.json</text>
-        <text x="520" y="61" class="topo-zone-sub">st-jude-mobile-clinic.aidmesh.peer</text>
+        <text x="520" y="61" class="topo-zone-sub">st-jude-clinic.triageweb.peer</text>
 
         <!-- Peer Origin Boundary 2 -->
         <rect x="504" y="196" width="264" height="164" rx="16" class="topo-zone topo-zone-peer" />
         <text x="520" y="220" class="topo-zone-label">PEER • logistics-peer.network.json</text>
-        <text x="520" y="237" class="topo-zone-sub">harbor-volunteer-fleet.aidmesh.peer</text>
+        <text x="520" y="237" class="topo-zone-sub">harbor-fleet.triageweb.peer</text>
 
         ${edgesSvg}
         ${externalEdgesSvg}

@@ -1,4 +1,4 @@
-# Hồ sơ nộp bài Devpost — Open Agentic Web Challenge (AidMesh)
+# Hồ sơ nộp bài Devpost — Open Agentic Web Challenge (TriageWeb)
 
 Tài liệu này chứa **toàn bộ hướng dẫn 15 phút để bạn tự deploy và nộp bài**, cùng **văn bản tiếng Anh chuẩn chấm giải** và **kịch bản quay video demo dưới 2 phút**.
 
@@ -7,26 +7,26 @@ Tài liệu này chứa **toàn bộ hướng dẫn 15 phút để bạn tự de
 ## PHẦN 1: Trạng thái các bước & 2 thao tác cuối bạn cần tự làm (~10 phút)
 
 ### ✅ Bước 1 & Bước 2: ĐÃ HOÀN TẤT 100% TỰ ĐỘNG!
-* **GitHub Public Repo:** https://github.com/ncthanhcs/aidmesh-open-agentic-web
-* **Live Open Agentic Website (GitHub Pages HTTPS):** https://ncthanhcs.github.io/aidmesh-open-agentic-web/
-* **Public Manifest JSON (HTTP 200):** https://ncthanhcs.github.io/aidmesh-open-agentic-web/agent-manifest.json
-* **A2A Agent Card (HTTP 200):** https://ncthanhcs.github.io/aidmesh-open-agentic-web/.well-known/agent-card.json
-* **Ảnh màn hình chuẩn 1440×900 đã lưu sẵn:** `screenshots/01-aidmesh-live-topology.png`
+* **GitHub Public Repo:** https://github.com/ncthanhcs/triageweb-open-agentic-web
+* **Live Open Agentic Website (GitHub Pages HTTPS):** https://ncthanhcs.github.io/triageweb-open-agentic-web/
+* **Public Manifest JSON (HTTP 200):** https://ncthanhcs.github.io/triageweb-open-agentic-web/agent-manifest.json
+* **A2A Agent Card (HTTP 200):** https://ncthanhcs.github.io/triageweb-open-agentic-web/.well-known/agent-card.json
+* **Ảnh màn hình chuẩn 1440×900 đã lưu sẵn:** `screenshots/01-triageweb-live-topology.png`
 
 ### ⏳ Bước 3: Quay video demo dưới 2 phút bằng giọng thật & đăng YouTube (~5 phút)
 > **LƯU Ý BẮT BUỘC CỦA BAN TỔ CHỨC:**
 > - Video **BẮT BUỘC dưới 2 phút** (nên quay **1 phút 40 – 1 phút 50**).
 > - **BẮT BUỘC có giọng người thật của bạn** giải thích (thể lệ cấm giọng đọc AI hoặc video câm để tránh bị loại ở Vòng 1).
-> - Trên Mac: mở https://ncthanhcs.github.io/aidmesh-open-agentic-web/ → nhấn `Cmd + Shift + 5` → bật Microphone trong Options → quay theo kịch bản ở **Phần 3** bên dưới → đăng lên YouTube (Public).
+> - Trên Mac: mở https://ncthanhcs.github.io/triageweb-open-agentic-web/ → nhấn `Cmd + Shift + 5` → bật Microphone trong Options → quay theo kịch bản ở **Phần 3** bên dưới → đăng lên YouTube (Public).
 
 ### ⏳ Bước 4: Nộp bài trên Devpost (~5 phút)
 1. Vào https://devpost.com/hackathons → tìm **"Open Agentic Web Challenge"** → đăng nhập tài khoản Devpost của bạn → bấm **Join Hackathon** → **Start project**.
 2. Dán toàn bộ nội dung chuẩn tiếng Anh ở **Phần 2** bên dưới.
 3. Dán 3 đường link:
-   * **Try it out / Live Demo URL:** `https://ncthanhcs.github.io/aidmesh-open-agentic-web/`
-   * **GitHub Repository:** `https://github.com/ncthanhcs/aidmesh-open-agentic-web`
+   * **Try it out / Live Demo URL:** `https://ncthanhcs.github.io/triageweb-open-agentic-web/`
+   * **GitHub Repository:** `https://github.com/ncthanhcs/triageweb-open-agentic-web`
    * **Video Demo Link:** link YouTube bạn vừa tải lên ở Bước 3.
-4. Tải lên ảnh `screenshots/01-aidmesh-live-topology.png` (và chụp thêm 1–2 ảnh tab *Spec Auditor* / *Human Gate* nếu muốn).
+4. Tải lên ảnh `screenshots/01-triageweb-live-topology.png` (và chụp thêm 1–2 ảnh tab *Spec Auditor* / *Human Gate* nếu muốn).
 5. Kiểm tra hạn chót (**11/01/2027 lúc 16:00 UTC**) và bấm **Submit Project**!
 
 ---
@@ -34,7 +34,7 @@ Tài liệu này chứa **toàn bộ hướng dẫn 15 phút để bạn tự de
 ## PHẦN 2: Nội dung nộp Devpost (Tiếng Anh — Copy & Paste trực tiếp)
 
 ### Project Name
-`AidMesh — Open Agentic Web for Decentralized Crisis & Mutual-Aid Coordination`
+`TriageWeb — Open Agentic Web for Decentralized Crisis & Mutual-Aid Coordination`
 
 ### Tagline (Short description)
 `A zero-backend, browser-native Open Agentic Website that coordinates disaster relief across independent community peer networks with fail-closed consent, WebMCP, and BYO-LLM sovereignty.`
@@ -47,10 +47,10 @@ Tài liệu này chứa **toàn bộ hướng dẫn 15 phút để bạn tự de
 #### Inspiration
 When natural disasters such as floods or power outages strike, local responders—community shelters, mobile medical clinics, and volunteer rescue fleets—struggle with fragmented information. Relying on centralized, proprietary AI SaaS platforms introduces single points of failure, vendor lock-in, and high infrastructure costs.
 
-We built **AidMesh** to prove the core promise of the **Open Agentic Web**: any local clinic, shelter, or civic organization can publish an ordinary static HTTPS website containing declarative JSON agent blueprints (`agent-manifest.json`, `links.json`, and `*.network.json`) and immediately join an interoperable, browser-native multi-agent coordination mesh—with **zero backend servers and zero vendor lock-in**.
+We built **TriageWeb** to prove the core promise of the **Open Agentic Web**: any local clinic, shelter, or civic organization can publish an ordinary static HTTPS website containing declarative JSON agent blueprints (`agent-manifest.json`, `links.json`, and `*.network.json`) and immediately join an interoperable, browser-native multi-agent coordination mesh—with **zero backend servers and zero vendor lock-in**.
 
 #### What it does
-**AidMesh** is a fully conforming, 100% client-side Open Agentic Website for crisis and mutual-aid coordination:
+**TriageWeb** is a fully conforming, 100% client-side Open Agentic Website for crisis and mutual-aid coordination:
 - **3 Interoperable Declarative Agent Networks:**
   - `aid-coordinator.network.json` (`triage_frontman`, `resource_matcher`, `route_planner`, `safety_auditor`)
   - `clinic-peer.network.json` (`clinic_steward` — St. Jude Mobile Clinic peer exposing cold-chain insulin, trauma kits, and oxygen stock with walk-in buffer protection)
@@ -59,10 +59,10 @@ We built **AidMesh** to prove the core promise of the **Open Agentic Web**: any 
 - **Fail-Closed Cross-Network Peer Consent:** Before any data leaves `aid-coordinator` to `clinic-peer`, `logistics-peer`, or a dynamically linked external Open Agentic Website, the policy engine checks `allowed_peers` and pauses for explicit visitor consent (`Approve Once`, `Approve for Tab Session`, or `Deny`).
 - **WebMCP Browser Tools (`navigator.modelContext`) + Human-in-the-Loop Irreversible Gate:** Registers 7 JSON-Schema-validated WebMCP tools explicitly classified as `read`, `write`, or `irreversible`. Irreversible actions (`commit_emergency_dispatch`, `publish_mesh_alert`) strictly block until confirmed by the human operator, then mutate the live Operations Board transparently.
 - **BYO-LLM Sovereignty + Zero-Key Judge Mode:** Visitors can supply their own session-only API key for OpenAI, Mozilla Otari / OpenAI-compatible gateways, Google Gemini, Anthropic Claude, or local Ollama—or test the entire end-to-end architecture immediately offline using our deterministic Zero-Key Judge Simulator.
-- **Reusable Open-Source Primitive — Live 12-Point MVP Spec Auditor & External Peer Linker:** Any judge or developer can paste an external Open Agentic Website URL into AidMesh to fetch its manifest over CORS, audit it against 12 MVP profile checks, and link it into the live browser topology.
+- **Reusable Open-Source Primitive — Live 12-Point MVP Spec Auditor & External Peer Linker:** Any judge or developer can paste an external Open Agentic Website URL into TriageWeb to fetch its manifest over CORS, audit it against 12 MVP profile checks, and link it into the live browser topology.
 
 #### How we built it
-We intentionally built AidMesh as a **zero-build, zero-dependency static ES Module web application** using pure HTML5, CSS3, and modular JavaScript—demonstrating that portable multi-agent systems need nothing more than ordinary web standards (HTTP/S, JSON, CORS, and a browser tab).
+We intentionally built TriageWeb as a **zero-build, zero-dependency static ES Module web application** using pure HTML5, CSS3, and modular JavaScript—demonstrating that portable multi-agent systems need nothing more than ordinary web standards (HTTP/S, JSON, CORS, and a browser tab).
 - **Discovery & Spec Layer:** Static `agent-manifest.json`, `links.json`, `.well-known/agent-card.json`, and three Neuro-SAN-aligned `*.network.json` files served with open CORS headers (`vercel.json` / `_headers`).
 - **Browser Runtime (`src/runtime/`):** Separate modules for `manifest-loader.js`, `policy-engine.js`, `webmcp-registry.js`, `llm-providers.js`, `orchestrator.js`, and `spec-validator.js`.
 - **Automated Verification:** Tested with a Deno test suite (`tests/runtime.test.js`) verifying 12/12 MVP spec compliance, fail-closed peer blocking, JSON Schema enforcement, medical walk-in buffer protection, and irreversible confirmation gates.
@@ -74,7 +74,7 @@ We intentionally built AidMesh as a **zero-build, zero-dependency static ES Modu
 #### Accomplishments that we're proud of
 - **12/12 Open Agentic Web MVP Compliance** verified both automatically in CI (`deno test`) and live inside the app's Spec Auditor tab.
 - **Zero backend, zero build tools, 100% static deployable:** Any NGO can fork the repo and stand up a peer node on GitHub Pages in two minutes.
-- **Reusable External Peer Auditor:** Turns AidMesh from a single demo into a live debugging and interoperability tool for the broader Open Agentic Web ecosystem.
+- **Reusable External Peer Auditor:** Turns TriageWeb from a single demo into a live debugging and interoperability tool for the broader Open Agentic Web ecosystem.
 
 #### What we learned
 Declarative JSON agent networks combined with typed WebMCP action classifications (`read`/`write`/`irreversible`) make multi-agent systems dramatically easier to audit, reason about, and trust than opaque server-side agent wrappers.
@@ -88,10 +88,10 @@ Declarative JSON agent networks combined with typed WebMCP action classification
 
 ## PHẦN 3: Kịch bản quay Video Demo dưới 2 phút (1:45 — Đọc bằng giọng thật)
 
-*Chuẩn bị trước khi bấm quay:* Mở trang AidMesh đã deploy (full cửa sổ 1440×900), bấm **Reset Demo**, mở sẵn tab **Topology & Live Trace**.
+*Chuẩn bị trước khi bấm quay:* Mở trang TriageWeb đã deploy (full cửa sổ 1440×900), bấm **Reset Demo**, mở sẵn tab **Topology & Live Trace**.
 
 * **[0:00 – 0:20] Mở đầu & Giới thiệu (trên màn hình chính)**
-  > "Hi everyone! This is **AidMesh**, a 100% browser-native Open Agentic Website for decentralized disaster relief and mutual-aid coordination. There is zero backend server here—when this page loads, the browser fetches our public `agent-manifest.json`, `links.json`, A2A agent card, and three declarative JSON agent networks directly over static HTTPS, passing all 12 Open Agentic Web MVP compliance checks."
+  > "Hi everyone! This is **TriageWeb**, a 100% browser-native Open Agentic Website for decentralized disaster relief and mutual-aid coordination. There is zero backend server here—when this page loads, the browser fetches our public `agent-manifest.json`, `links.json`, A2A agent card, and three declarative JSON agent networks directly over static HTTPS, passing all 12 Open Agentic Web MVP compliance checks."
 
 * **[0:20 – 0:40] Chạy Kịch bản 1 & Fail-Closed Peer Consent**
   *(Bấm nút: `1. Cross-Network Medical Dispatch (Full Spec Flow)`)*
@@ -113,4 +113,4 @@ Declarative JSON agent networks combined with typed WebMCP action classification
 
 * **[1:30 – 1:45] Kết thúc**
   *(Đóng modal BYO-LLM về lại màn hình Topology)*
-  > "AidMesh shows how ordinary static websites can form a resilient, user-sovereign agentic web for social good. Try the live link and open-source repo in our submission—thank you!"
+  > "TriageWeb shows how ordinary static websites can form a resilient, user-sovereign agentic web for social good. Try the live link and open-source repo in our submission—thank you!"

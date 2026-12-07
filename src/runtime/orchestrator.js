@@ -265,7 +265,7 @@ export class AgenticOrchestrator {
     const clinicConsent = await this.policyEngine.authorizePeerCall({
       sourceNetwork: "aid-coordinator",
       targetPeerId: "clinic-peer",
-      targetOrigin: clinicMeta.origin_label || "st-jude-mobile-clinic.aidmesh.peer",
+      targetOrigin: clinicMeta.origin_label || "st-jude-clinic.triageweb.peer",
       targetAgent: "clinic_steward",
       payload: clinicPayload
     });
@@ -341,7 +341,7 @@ export class AgenticOrchestrator {
     const fleetConsent = await this.policyEngine.authorizePeerCall({
       sourceNetwork: "aid-coordinator",
       targetPeerId: "logistics-peer",
-      targetOrigin: fleetMeta.origin_label || "harbor-volunteer-fleet.aidmesh.peer",
+      targetOrigin: fleetMeta.origin_label || "harbor-fleet.triageweb.peer",
       targetAgent: "fleet_dispatcher",
       payload: fleetPayload
     });
@@ -594,7 +594,7 @@ export class AgenticOrchestrator {
       lines.push(`- **Message:** ${context.alert.message}`);
       lines.push(`- **Safety Controls Passed:** Verified hazard data via WebMCP \`read\` + explicit human confirmation on \`irreversible\` broadcast.`);
     } else {
-      lines.push(`### AidMesh Multi-Agent Triage Report`);
+      lines.push(`### TriageWeb Multi-Agent Triage Report`);
       if (context.roads?.corridors) {
         lines.push(`**Corridor Status (via \`route_planner\` -> WebMCP \`check_road_status\`):**`);
         for (const r of context.roads.corridors) {

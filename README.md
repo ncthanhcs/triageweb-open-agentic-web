@@ -1,12 +1,12 @@
-# AidMesh — Open Agentic Web for Crisis & Mutual-Aid Coordination
+# TriageWeb — Open Agentic Web for Crisis & Mutual-Aid Coordination
 
-> **Live Demo:** https://ncthanhcs.github.io/aidmesh-open-agentic-web/  
-> **Manifest:** https://ncthanhcs.github.io/aidmesh-open-agentic-web/agent-manifest.json  
-> **A2A Agent Card:** https://ncthanhcs.github.io/aidmesh-open-agentic-web/.well-known/agent-card.json
+> **Live Demo:** https://ncthanhcs.github.io/triageweb-open-agentic-web/  
+> **Manifest:** https://ncthanhcs.github.io/triageweb-open-agentic-web/agent-manifest.json  
+> **A2A Agent Card:** https://ncthanhcs.github.io/triageweb-open-agentic-web/.well-known/agent-card.json
 
 > **100% browser-native, zero-backend Open Agentic Website** enabling local communities, mobile clinics, shelters, and volunteer fleets to coordinate disaster relief through declarative JSON agent networks, fail-closed cross-network peer linking, WebMCP browser tools, and BYO-LLM user sovereignty.
 
-![AidMesh Live Multi-Agent Topology and Execution Trace](./screenshots/01-aidmesh-live-topology.png)
+![TriageWeb Live Multi-Agent Topology and Execution Trace](./screenshots/01-triageweb-live-topology.png)
 
 [![Spec Compliance](https://img.shields.io/badge/Open_Agentic_Web_MVP-12%2F12_Passing-10b981)](#open-agentic-web-mvp-compliance)
 [![Runtime](https://img.shields.io/badge/Runtime-100%25_Browser_ESM-06b6d4)](#architecture)
@@ -15,11 +15,11 @@
 
 ---
 
-## Why AidMesh?
+## Why TriageWeb?
 
 During floods, earthquakes, and local outages, community responders—shelters, mobile medical clinics, and volunteer drivers—cannot rely on centralized, proprietary SaaS platforms or walled-garden AI clouds.
 
-**AidMesh** demonstrates how the **Open Agentic Web** turns ordinary static HTTPS websites into a resilient, decentralized coordination mesh:
+**TriageWeb** demonstrates how the **Open Agentic Web** turns ordinary static HTTPS websites into a resilient, decentralized coordination mesh:
 - **Any clinic, shelter, or NGO** can publish a plain static JSON blueprint (`agent-manifest.json` + `*.network.json`) on GitHub Pages, Vercel, or Netlify.
 - **No central server or proprietary backend** is needed: the entire multi-agent orchestrator runs inside the visitor's browser tab using standard HTML, CSS, JavaScript, CORS, and HTTPS.
 - **Visitor Sovereignty first:**
@@ -55,7 +55,7 @@ Browser Tab Runtime (Zero-Build ES Modules)
 
 ## Open Agentic Web MVP Compliance
 
-AidMesh ships with a **live 12-point MVP Compliance Auditor** (`src/runtime/spec-validator.js`) that validates both AidMesh itself and **any external Open Agentic Website URL** pasted by a user or judge:
+TriageWeb ships with a **live 12-point MVP Compliance Auditor** (`src/runtime/spec-validator.js`) that validates both TriageWeb itself and **any external Open Agentic Website URL** pasted by a user or judge:
 
 1. `agent-manifest.json` reachable and valid JSON
 2. Schema `version` and `spec_profile` declared
@@ -107,7 +107,7 @@ deno test --allow-read=. tests/runtime.test.js
 
 ## Zero-Config Static Deployment (CORS Enabled)
 
-AidMesh includes `vercel.json` and `_headers` (Netlify/Cloudflare Pages) setting `Access-Control-Allow-Origin: *` on `/agent-manifest.json`, `/links.json`, `/.well-known/agent-card.json`, and `/networks/*.json` so any external Open Agentic Website can peer-link directly to your deployment.
+TriageWeb includes `vercel.json` and `_headers` (Netlify/Cloudflare Pages) setting `Access-Control-Allow-Origin: *` on `/agent-manifest.json`, `/links.json`, `/.well-known/agent-card.json`, and `/networks/*.json` so any external Open Agentic Website can peer-link directly to your deployment.
 
 - **GitHub Pages:** Push to a public GitHub repo → Settings → Pages → Deploy from branch `main` (`/ (root)`).
 - **Vercel / Netlify:** Import repository with Build Command empty and Output Directory `.`.

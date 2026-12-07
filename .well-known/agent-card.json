@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "name": "AidMesh Open Agentic Web",
+  "name": "TriageWeb Open Agentic Web",
   "description": "Browser-native Open Agentic Website enabling decentralized multi-agent disaster relief and mutual-aid coordination using declarative JSON networks, fail-closed peer linking, BYO-LLM sovereignty, and WebMCP browser tools.",
   "url": "./",
   "manifest_url": "./agent-manifest.json",

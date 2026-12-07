@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "spec_profile": "open-agentic-web-mvp-v1",
-  "site_name": "AidMesh — Open Agentic Crisis & Mutual-Aid Web",
+  "site_name": "TriageWeb — Open Agentic Crisis & Mutual-Aid Web",
   "description": "Decentralized, browser-native multi-agent website for community disaster relief, medical supply matching, and volunteer logistics coordination.",
   "front_man": "aid-coordinator",
   "peer_policy": "allowlist_with_consent",

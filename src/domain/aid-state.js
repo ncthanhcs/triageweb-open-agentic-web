@@ -1,5 +1,5 @@
 /**
- * Reactive operational state for AidMesh.
+ * Reactive operational state for TriageWeb.
  * Mutated exclusively through declared WebMCP tools (never brittle DOM scraping).
  */
 

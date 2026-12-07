@@ -4,7 +4,7 @@
  * and sent ONLY directly from the user's browser to their selected model endpoint.
  */
 
-const SESSION_KEY = "aidmesh_byo_llm_config_v1";
+const SESSION_KEY = "triageweb_byo_llm_config_v1";
 
 export const DEFAULT_LLM_CONFIG = {
   provider: "simulator", // simulator | openai | openai-compatible | gemini | anthropic | ollama

@@ -11,7 +11,7 @@ export class WebMCPRegistry {
     this.stateStore = stateStore;
     this.policyEngine = policyEngine;
     this.tools = new Map();
-    this._registerAidMeshTools();
+    this._registerTriageWebTools();
     this._attachNavigatorBridge();
   }
 
@@ -68,7 +68,7 @@ export class WebMCPRegistry {
     };
   }
 
-  _registerAidMeshTools() {
+  _registerTriageWebTools() {
     this.register({
       name: "query_shelter_inventory",
       title: "Query Community Shelter Inventory",
@@ -220,7 +220,7 @@ export class WebMCPRegistry {
     this.register({
       name: "publish_mesh_alert",
       title: "Broadcast Public Community Mesh Alert",
-      description: "IRREVERSIBLE: Broadcast a public hazard or shelter advisory to all connected AidMesh community subscribers.",
+      description: "IRREVERSIBLE: Broadcast a public hazard or shelter advisory to all connected TriageWeb community subscribers.",
       sideEffect: "irreversible",
       network: "aid-coordinator",
       inputSchema: {
